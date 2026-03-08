@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { projects, experience, skills, achievements, stats, faq, contact } from '../data/index.js'
-import profileImage from '../assets/profile_image.png'
+import profileImage from '../assets/profile_image.jpg'
 
 /* ── animation helpers ── */
 const fadeUp = {
