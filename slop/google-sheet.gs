@@ -4,15 +4,15 @@
  * @OnlyCurrentDoc
  */
 var SITE = 'https://www.rounakneogy.dev'
-var MOST = 3 // the most times one address is emailed for one page, so nobody can use it to pester someone
+var MOST = 1 // each address is emailed only once per page
 
 // What each page emails. A new page needs its own entry here; without one, its emails are saved but nothing is sent.
 var PAGES = {
   '/slop/': {
-    subject: 'The AI slop list, as promised',
-    hello: 'You typed "slop" under my reel, so here is the list: 30 ways your website is telling people a robot made it.',
-    button: 'Open the list',
-    after: 'Open your website next to it and give yourself one point for every sign you find.'
+    subject: 'Here is the AI slop list',
+    hello: 'You commented "slop" on my reel, so here is the list of 30 ways a website gives away that AI made it:',
+    button: 'Open the AI slop list',
+    after: 'Pull up your own website next to it and give yourself one point for every sign you find.'
   }
 }
 
@@ -55,11 +55,11 @@ function doPost(e) {
 }
 
 function mail(to, gift, link) {
-  var small = 'You got this because someone typed this address on my page. If it was not you, ignore this. If you want your details deleted, just reply and say so.'
+  var small = 'You received this because someone entered this address on rounakneogy.dev. If that was not you, you can ignore this email, or reply if you want your address removed.'
   MailApp.sendEmail({
-    to: to, name: 'Rounak', subject: gift.subject,
-    body: ['Hi,', gift.hello, gift.button + ': ' + link, gift.after, 'Rounak', small].join('\n\n'),
-    htmlBody: '<div style="font:17px/1.55 Georgia,serif;color:#2b2622;max-width:520px"><p>Hi,</p><p>' + gift.hello + '</p><p style="margin:26px 0"><a href="' + link + '" style="background:#c8322b;color:#ffffff;font-weight:bold;padding:14px 24px;text-decoration:none">' + gift.button + '</a></p><p>' + gift.after + '</p><p>Rounak</p><p style="font-size:14px;color:#6b635a">' + small + '</p></div>'
+    to: to, name: 'Rounak Neogy', subject: gift.subject,
+    body: ['Hi,', gift.hello, link, gift.after, 'Best,\nRounak', '---\n' + small].join('\n\n'),
+    htmlBody: '<div style="font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.55;color:#222222"><p>Hi,</p><p>' + gift.hello + '</p><p><a href="' + link + '">' + gift.button + '</a><br><span style="font-size:13px;color:#555555">' + link + '</span></p><p>' + gift.after + '</p><p>Best,<br>Rounak</p><p style="margin-top:24px;padding-top:12px;border-top:1px solid #e5e5e5;font-size:12px;color:#666666">' + small + '</p></div>'
   })
 }
 

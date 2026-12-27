@@ -75,12 +75,17 @@ async function device() { // such as "iPhone, iOS 18.5, Instagram"
 
 /* ---------- the list ---------- */
 const PAGES = ['cover', 'signs 1 and 2', 'signs 3 and 4', 'signs 5 and 6', 'signs 7 and 8', 'signs 9 to 11', 'signs 12 to 14', 'signs 15 and 16', 'signs 17 and 18', 'signs 19 to 22', 'sign 23', 'signs 24 and 25', 'signs 26 to 28', 'signs 29 and 30, and your score', 'what Google cares about']
-function show(moveFocus) {
+const IN_APP = /Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent), STORE = 'slop-unlocked'
+const remember = () => { try { sessionStorage.setItem(STORE, '1') } catch {} }
+const remembered = () => { try { return sessionStorage.getItem(STORE) === '1' } catch { return false } }
+function show(moveFocus, keepKey = '') {
   $('#ask').hidden = $('#sent').hidden = true; $('#list').hidden = false; document.body.classList.add('got'); scene.classList.add('binned'); $('#rounak').src = '/slop/rounak-proud.webp'
   $('#pages').innerHTML = PAGES.map((p, i) => `<img src="/slop/page-${i + 1}.webp" width="1200" height="1822" alt="Page ${i + 1} of the list: ${p}" ${i > 1 ? 'loading="lazy"' : ''} decoding="async">`).join('')
-  $('#stuck').hidden = !/Instagram|FBAN|FBAV|FB_IAB/.test(navigator.userAgent)
-  // #list lets "open in browser" from inside Instagram land here and not on the form again
-  history.replaceState(null, '', '#list'); scrollTo(0, 0); if (moveFocus) $('#list h1').focus({ preventScroll: true })
+  $('#stuck').hidden = !IN_APP
+  remember()
+  // Inside Instagram, keep the real ?k= key so "Open in browser" still validates; everywhere else, keep a clean URL with no #list bypass
+  history.replaceState(null, '', IN_APP && keepKey ? `${location.pathname}?k=${encodeURIComponent(keepKey)}` : location.pathname)
+  scrollTo(0, 0); if (moveFocus) $('#list h1').focus({ preventScroll: true })
 }
 const submit = form.querySelector('[type=submit]')
 const drop = () => { scene.classList.add('binned'); return new Promise(r => setTimeout(r, calm ? 0 : 1150)) }
@@ -98,7 +103,18 @@ async function open() {
 }
 $('#change').onclick = () => { $('#sent').hidden = true; $('#ask').hidden = false; scene.classList.remove('binned'); $('#rounak').src = '/slop/rounak-unimpressed.webp'; email.focus(); email.select() }
 
-const key = new URLSearchParams(location.search).get('k') // arriving from the email proves the address is real
-if (key && SHEET) ask({ key }, 3)
-if (key) history.replaceState(null, '', location.pathname)
-if (key || location.hash === '#list') show(false)
+const key = new URLSearchParams(location.search).get('k'), validKey = key && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(key)
+if (location.hash) history.replaceState(null, '', location.pathname + location.search) // #list or any other hash never skips the email form
+if (validKey) {
+  if (!SHEET) show(false, key)
+  else {
+    $('#how').textContent = 'Opening your list…'; form.hidden = true
+    ask({ key }, 3).then(r => {
+      if (!r || r.ok) show(false, key) // verified key (or Google temporarily unreachable): open the list
+      else { form.hidden = false; $('#how').textContent = 'That link was not recognised. Enter your email and I’ll send you a fresh link.'; history.replaceState(null, '', location.pathname) }
+    })
+  }
+} else {
+  if (key) history.replaceState(null, '', location.pathname)
+  if (remembered()) show(false)
+}
