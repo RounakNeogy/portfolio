@@ -131,9 +131,7 @@ $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d 
 
 /* ---------- the illustrated ride: animated 2D Canvas + parallax fallback for browsers without WebGL ---------- */
 const params = new URLSearchParams(location.search)
-let ctx2d = null, bits2d = [], bird2d = { x: .14, y: .74, tx: .14, ty: .74, flap: 0 }
-const KITES2D = [{ x: .12, y: .18, c: '#c8322b', s: 1 }, { x: .36, y: .14, c: '#f6b91a', s: .85 }, { x: .56, y: .22, c: '#fff6df', s: .9 }]
-const CLOUDS2D = [{ x: .08, y: .11, s: 1.05, v: .007 }, { x: .42, y: .16, s: .85, v: .005 }, { x: .76, y: .1, s: 1.15, v: .006 }]
+let ctx2d = null, bits2d = []
 function burst2d() {
   const cols = ['#c8322b', '#f6b91a', '#fff6df', '#2f8f96', '#5b3d86'], ox = vw * (vw / vh <= 1.2 ? .5 : .32), oy = vh * .45
   for (let i = 0; i < 65; i++) {
@@ -146,26 +144,10 @@ function size2d() {
   const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.max(1, Math.round(vw * dpr)); cv.height = Math.max(1, Math.round(vh * dpr))
   ctx2d = cv.getContext('2d'); if (ctx2d) ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0)
 }
-function draw2d(t, dt, near) {
+function draw2d(dt, near) {
   if (!ctx2d) return
   const g = ctx2d, tall = vw / vh <= 1.2, areaW = tall ? vw : vw - Math.min(452, vw * .36) - 48, areaH = tall ? vh * .55 : vh
   g.clearRect(0, 0, vw, vh)
-  /* drifting paper clouds */
-  g.save(); g.globalAlpha = .42; g.fillStyle = '#fffaf0'
-  for (const c of CLOUDS2D) {
-    if (!calm) c.x = (c.x + c.v * dt) % 1.2
-    const cx = (c.x - .1) * vw - u * 36 * c.s, cy = c.y * areaH + Math.sin(t * .4 + c.s) * 4, r = 18 * c.s
-    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.arc(cx + r * .9, cy - r * .25, r * 1.15, 0, Math.PI * 2); g.arc(cx + r * 1.9, cy, r * .9, 0, Math.PI * 2); g.fill()
-  }
-  g.restore()
-  /* swaying Kolkata kites */
-  for (let i = 0; i < KITES2D.length; i++) {
-    const k = KITES2D[i], kx = ((k.x * areaW - u * 55 + areaW * 2) % Math.max(260, areaW)) + Math.sin(t * .7 + i * 2) * 14, ky = k.y * areaH + Math.sin(t * 1.1 + i) * 9
-    g.save(); g.translate(kx, ky); g.rotate(Math.sin(t * .9 + i) * .22); const sz = 11 * k.s
-    g.strokeStyle = 'rgba(29,43,85,.28)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, sz); g.quadraticCurveTo(Math.sin(t * 2 + i) * 10, sz + 22, -6, sz + 42); g.stroke()
-    g.fillStyle = k.c; g.beginPath(); g.moveTo(0, -sz); g.lineTo(sz * .85, 0); g.lineTo(0, sz); g.lineTo(-sz * .85, 0); g.closePath(); g.fill()
-    g.restore()
-  }
   /* Map Room 2D shortest-path board when active */
   if (route && near === MAP) {
     route.at = Math.min(route.path.length - 1, route.at + dt * (calm ? 99 : 9))
@@ -185,22 +167,6 @@ function draw2d(t, dt, near) {
     const wx = ox + (mix(c0, c1, frac) + .5) * cell, wy = oy + (mix(q0, q1, frac) + .5) * cell - Math.abs(Math.sin(route.at * Math.PI)) * 4
     g.fillStyle = '#1d2b55'; g.beginPath(); g.arc(wx, wy, cell * .32, 0, Math.PI * 2); g.fill(); g.restore()
   }
-  /* Suri the bird in 2D */
-  bird2d.tx = tall ? .16 : (.1 + (near % 3) * .06); bird2d.ty = tall ? .36 : .72
-  bird2d.x = calm ? bird2d.tx : damp(bird2d.x, bird2d.tx, 4, dt); bird2d.y = calm ? bird2d.ty : damp(bird2d.y, bird2d.ty, 4, dt)
-  const moving = Math.abs(bird2d.x - bird2d.tx) + Math.abs(bird2d.y - bird2d.ty) > .01
-  const bx = Math.max(36, Math.min(areaW - 36, bird2d.x * areaW + aim.x * 10)), by = bird2d.y * vh + (calm ? 0 : Math.sin(t * 2.6) * 5)
-  const flap = calm ? 0 : (moving ? Math.sin(t * 32) * 14 : Math.max(0, Math.sin(t * 1.1) - .9) * 55 * Math.sin(t * 28))
-  g.save(); g.translate(bx, by)
-  g.fillStyle = '#c8322b'; g.beginPath(); g.ellipse(0, 0, 17, 12, -.1, 0, Math.PI * 2); g.fill()
-  g.fillStyle = '#98262a'; g.beginPath(); g.moveTo(-14, 2); g.lineTo(-27, -5); g.lineTo(-24, 7); g.closePath(); g.fill()
-  g.fillStyle = '#fff6df'; g.beginPath(); g.ellipse(3, 3, 10, 7, 0, 0, Math.PI * 2); g.fill()
-  g.fillStyle = '#c8322b'; g.beginPath(); g.moveTo(-4, -3); g.quadraticCurveTo(2, -16 - flap, 12, -3); g.closePath(); g.fill()
-  g.fillStyle = '#f6b91a'; g.beginPath(); g.moveTo(15, -3); g.lineTo(24, 0); g.lineTo(15, 3); g.closePath(); g.fill()
-  g.fillStyle = '#1d2b55'; g.beginPath(); g.arc(10, -4, 2.3, 0, Math.PI * 2); g.fill()
-  g.restore()
-  const sw = $('#says').offsetWidth || 190
-  $('#says').style.transform = `translate(${clamp(bx - 16, 12, Math.max(12, areaW - sw - 12))}px,${clamp(by - 26, 76, vh - 40)}px) translateY(-100%)`
   /* paper confetti burst */
   for (let i = bits2d.length - 1; i >= 0; i--) {
     const b = bits2d[i]; b.life -= dt; if (b.life <= 0) { bits2d.splice(i, 1); continue }
@@ -229,7 +195,7 @@ function turnPages(now) {
   const driftX = calm ? 0 : Math.sin(t * .45) * 6 - aim.x * 12, driftY = calm ? 0 : Math.cos(t * .35) * 4 - aim.y * 8
   $$('#pics picture').forEach((p, i) => { const d = u - i, on = clamp(1.7 - Math.abs(d) * 2.4); p.style.opacity = on; p.style.visibility = on ? 'visible' : 'hidden'; p.style.transform = calm ? '' : `translate3d(${-d * 16 + driftX * .05}%,${driftY * .05}%,0) scale(1.06)` })
   cards.forEach((c, i) => { const on = i === near && Math.abs(pos - i) < .3; c.classList.toggle('on', on); c.inert = !on })
-  draw2d(t, dt, near)
+  draw2d(dt, near)
   if (snd) snd.scene({ stop: near, u, speed: (u - was) * 26 / dt, fire: open >= 0, robots: awake, fast: spin > 5, below: false })
 }
 
@@ -342,8 +308,10 @@ function shelf() {
 }
 function arrival() { const i = STOPS.findIndex(s => '#' + s.id === location.hash); if (i > 0) { u = pos = i; scrollTo(0, i * seg) } else u = pos = clamp(scrollY / seg, 0, N - 1) }
 async function start() {
-  try { gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap }
-  catch { gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: false, alpha: true, powerPreference: 'default' }) }
+  const cv = $('#gl'), hi = { antialias: true, alpha: true, powerPreference: 'high-performance', stencil: false }, lo = { antialias: false, alpha: true, powerPreference: 'default', stencil: false }
+  const ctx = cv.getContext('webgl2', hi) || cv.getContext('webgl', hi) || cv.getContext('webgl2', lo) || cv.getContext('webgl', lo)
+  if (!ctx) throw new Error('WebGL unavailable')
+  gl = new THREE.WebGLRenderer({ canvas: cv, context: ctx, antialias: true, alpha: true }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap
   scene = new THREE.Scene(); scene.fog = new THREE.Fog('#fff', 30, 110); cam = new THREE.PerspectiveCamera(32, 1, 1, 220)
   sun = new THREE.DirectionalLight('#fff', 2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 15, bottom: -13, near: 1, far: 60 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .035; sun.shadow.radius = 3; hemi = new THREE.HemisphereLight('#fff', '#a5876f', 1.6); lamp = new THREE.PointLight('#ffc46b', 0, 17, 1.6); flameLight = new THREE.PointLight('#ff9b3d', 0, 16, 1.5); scene.add(sun, sun.target, hemi, lamp, flameLight)
   // graphics can be taken away mid-ride (a driver crash, a laptop waking up): wait for them, or carry on in pictures
