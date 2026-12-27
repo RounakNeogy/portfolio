@@ -1,19 +1,222 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rounak Neogy — Software Engineer</title>
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet" />
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounak Neogy, machine learning engineer</title>
+<meta name="description" content="Rounak Neogy builds machine learning and agentic systems, and the backends and databases behind them. M.Tech at IIT Kharagpur, formerly Walmart Global Tech India and RMGX. Ride a 3D Kolkata tram through his story.">
+<link rel="canonical" href="https://www.rounakneogy.dev/">
+<meta name="theme-color" content="#69bfc4">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.rounakneogy.dev/">
+<meta property="og:title" content="Rounak Neogy: a story that keeps adding commas">
+<meta property="og:description" content="Machine learning, agentic systems, backends and databases, told as a 3D tram ride down Comma Lane.">
+<meta property="og:image" content="https://www.rounakneogy.dev/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A paper-craft Kolkata street with Rounak waving beside Howrah Bridge">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Rounak Neogy","url":"https://www.rounakneogy.dev/","image":"https://www.rounakneogy.dev/share.jpg","jobTitle":"Machine Learning Engineer","email":"mailto:rounakneogy2001@gmail.com","alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Kharagpur"},{"@type":"CollegeOrUniversity","name":"Heritage Institute of Technology, Kolkata"}],"knowsAbout":["Machine learning","Agentic systems","Multi-agent orchestration","Retrieval-augmented generation","Backend engineering","Databases"],"sameAs":["https://github.com/RounakNeogy","https://www.linkedin.com/in/rounakneogy/"]}
+</script>
+<noscript><style>#stage,#load,header nav,header button,.btns button,.fs,.demo,#label,#shut,#tabs{display:none!important}#track{padding:80px 16px 0;display:grid;gap:24px;justify-items:center}.card,dialog{position:static!important;display:block;visibility:visible!important;opacity:1!important;transform:none!important;max-height:none!important;margin:24px auto}.entry[hidden]{display:block!important}</style></noscript>
+</head>
+<body>
+<header>
+  <a class="ticket" href="#comma-lane">Rounak Neogy</a>
+  <nav id="stops" aria-label="Tram stops"></nav>
+  <div class="tools">
+    <button type="button" class="tool" id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M2 8.500h5l7-6v19l-7-6H2z" fill="currentColor"/><path class="waves" d="M17.500 8q3 4 0 8M20.500 5q6 7 0 14" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/><path class="cross" d="M17.500 8.500l7 7M24.500 8.500l-7 7" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg></button>
+    <button type="button" class="tool" id="work" data-ledger="walmart">Work</button>
+    <button type="button" class="tool red" id="hurry" data-resume>Resume</button>
+  </div>
+</header>
+
+<main id="track">
+  <div id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="pics" aria-hidden="true"></div>
+    <div id="grain" aria-hidden="true"></div>
+    <p id="says" role="status"><span></span></p>
+    <p id="sentence" aria-label="The sentence so far"></p>
+  </div>
+
+  <article class="card" data-stop="comma-lane">
+    <h1>Rounak Neogy</h1>
+    <p class="big">I build machine learning and agentic systems, and the backends and databases that hold them up.</p>
+    <p>My story keeps trying to end, and I keep adding commas. This lane is how I got here.</p>
+    <p>Someone small and round waits at each stop, hoping to finish the sentence. Give him a tail and it carries on.</p>
+    <div class="btns"><button type="button" class="btn" id="ride">Ride with sound</button><button type="button" class="btn plain" id="quiet">Ride quietly</button></div>
+  </article>
+
+  <article class="card" data-stop="first-draft">
+    <h2>First Draft</h2><p class="when">Kolkata, 2019 to 2023</p>
+    <p>I studied computer science at Heritage Institute of Technology, and found out I learn best by explaining things to other people.</p>
+    <p>So I taught data structures and algorithms at the CodeChef chapter. More than 100 students sat through it.</p>
+    <ul class="facts"><li><b>9.13</b> CGPA, B.Tech in Computer Science</li><li><b>1818</b> peak on CodeChef, four stars</li></ul>
+    <div class="fs"></div>
+  </article>
+
+  <article class="card" data-stop="map-room">
+    <h2>The Map Room</h2><p class="when">Lexmark, Kolkata<br>Software Engineering Intern, Oct 2022 to Jan 2023</p>
+    <p>Lexmark ran its offices from Excel sheets. I helped build the portal that replaced them, for 1,000+ staff.</p>
+    <div class="btns demo"><button type="button" class="btn" id="route">Find someone's desk</button><button type="button" class="btn plain" data-ledger="lexmark">Read the full entry</button></div>
+    <ul class="did">
+      <li><b>One proper system</b> Backend services in Spring Boot, so office records came from structured APIs and not a shared spreadsheet.</li>
+      <li><b>A model of the building</b> The core data models for assets and locations, kept consistent across systems.</li>
+      <li><b>Finding the way</b> Search and routing that works out the shortest path through a large office.<span class="in3d"> That is what the button does.</span></li>
+    </ul>
+    <div class="fs"></div>
+  </article>
+
+  <article class="card" data-stop="sixty-second-shop">
+    <h2>The Sixty-Second Shop</h2><p class="when">RMGX Technologies, Gurugram<br>Software Engineer II, Mar 2023 to Jun 2025</p>
+    <p>A MySQL query arrived on my bench taking a full minute. I rebuilt its indexes and rewrote it until it took about a second.</p>
+    <div class="query demo"><output id="secs">60 s</output><div class="pipe"><i id="crawl"></i></div></div>
+    <div class="btns demo"><button type="button" class="btn plain" id="slow">Run it broken</button><button type="button" class="btn" id="fast">Run it mended</button><button type="button" class="btn plain" data-ledger="rmgx">Read the full entry</button></div>
+    <ul class="did">
+      <li><b>Shipping</b> Connected carriers' systems to ours, so 5,000+ users saw shipments move in near real time.</li>
+      <li><b>Shared libraries</b> Broke repeated code out of large services. Half the duplication went away.</li>
+      <li><b>Money</b> Automated commissions and the checks that make the totals agree.</li>
+      <li><b>Paperwork</b> 5,000+ documents a month now generate themselves.</li>
+    </ul>
+    <div class="fs"></div>
+  </article>
+
+  <article class="card" data-stop="longest-sentence">
+    <h2>The Longest Sentence</h2><p class="when">The entrance exam, 2025</p>
+    <p>It took nine months to write, and I had a full-time job. Halfway through, a full stop showed up. Small. Round. Very polite.</p>
+    <p>I nearly let him. Then I picked up a pen.</p>
+    <ul class="facts"><li><b>AIR 268</b> in GATE CSE 2025</li><li><b>99.84</b> percentile, among 170,000+ candidates</li></ul>
+    <div class="fs"></div>
+  </article>
+
+  <article class="card" data-stop="platform-943">
+    <h2>Platform 9.43</h2><p class="when">IIT Kharagpur, 2025 to 2027</p>
+    <p>The comma worked. I got down at Kharagpur for an M.Tech in Computer Science, and the platform is named after my CGPA.</p>
+    <p>This is where machine learning took over. I also help teach the programming lab, so 80+ students now blame me for their homework.</p>
+    <ul class="facts"><li><b>9.43</b> CGPA so far</li><li><b>Amazon ML</b> Summer School, selected for 2026</li></ul>
+    <div class="btns"><button type="button" class="btn plain" data-ledger="study">See what I studied</button></div>
+    <div class="fs"></div>
+  </article>
+
+  <article class="card" id="fires" data-stop="small-fires">
+    <div id="stall"><h2>Small Fires</h2><p class="when">Eight projects, one match each</p>
+    <p>Between classes I build things to see how they burn. Open any box.</p><div id="shelf"></div><noscript><ul><li><a href="https://github.com/RounakNeogy/ScholarRAG">ScholarRAG</a>: An AI agent that reads thousand-page textbooks on your own laptop and answers with the exact page.</li><li><a href="https://github.com/RounakNeogy/fake-news-bert-comments">Fake news, by BERT</a>: I built a small BERT by hand, then fine-tuned a real one to smell a fishy Reddit post.</li><li><a href="https://github.com/RounakNeogy/Wikipedia-Title-Generation">Title generator</a>: A long Wikipedia article goes in. A tiny title comes out.</li><li><a href="https://github.com/RounakNeogy/BankNote-Verifier">Banknote verifier</a>: Tells a real banknote from a forged one with a support vector machine.</li><li><a href="https://github.com/RounakNeogy/FlexQL">FlexQL</a>: A SQL database engine in C++, from the network protocol up to the query planner.</li><li><a href="https://github.com/RounakNeogy/MyTerm-Terminal">MyTerm</a>: A terminal written in C, straight on top of X11. No toolkit.</li><li><a href="https://github.com/RounakNeogy/SyncText-CRDT">SyncText</a>: A text editor several people share, with no server in the middle.</li><li><a href="https://github.com/RounakNeogy/LinkVault">LinkVault</a>: Shares a file through a link that knows when to disappear.</li></ul></noscript><div class="fs"></div></div>
+    <div id="box" hidden><div class="boxhead"><div id="label"></div><div><h2 id="bname" tabindex="-1"></h2><p id="bwhat"></p></div></div><ul id="bfacts"></ul><p id="btools"></p><div class="btns"><a class="btn" id="bcode" target="_blank" rel="noopener">See the code</a><button type="button" class="btn plain" id="bnext">Next box</button><button type="button" class="btn plain" id="bshut">Blow it out</button></div></div>
+    <div id="below" hidden><h2 tabindex="-1">You found the engine room</h2><p>This is how SyncText works. Five birds each keep their own copy of a document and carry the edits to each other.</p><p>If two edits collide, the later one wins. Nobody ever waits for a lock.</p><div class="btns"><button type="button" class="btn" id="up">Back to the street</button></div></div>
+  </article>
+
+  <article class="card" data-stop="promise-office">
+    <h2>The Promise Office</h2><p class="when">Walmart Global Tech India<br>Data Scientist Intern, May to Sept 2026</p>
+    <p>When a shop says “arrives Thursday”, a model made that promise. I improved those models, then built AI agents that retrain them on their own.</p>
+    <div class="shift demo"><p>Retraining, by hand <i></i></p><p>Retraining, by robots <i id="robotbar"></i></p></div>
+    <div class="btns demo"><button type="button" class="btn" id="robots" aria-pressed="false">Wake the robots</button><button type="button" class="btn plain" data-ledger="walmart">Read the full entry</button></div>
+    <ul class="did">
+      <li><b>Agents that retrain models</b> A multi-agent system on MCP runs two live pipelines, in 90% less time.</li>
+      <li><b>Better arrival dates</b> A new XGBoost model improved on-time delivery by 2.38%.</li>
+      <li><b>Spotting late parcels</b> Moving that model to XGBoost raised its recall by 2.53%.</li>
+      <li><b>Honest marketing numbers</b> Predicted lift now lines up with what campaigns really did.</li>
+      <li><b>Automatic safety checks</b> Every new model must pass set rules, with a log nobody can edit.</li>
+      <li><b>Repeatable training</b> Any past model setup can be rebuilt exactly.</li>
+    </ul>
+    <div class="fs"></div>
+  </article>
+
+  <article class="card" data-stop="next-word">
+    <h2>The Next Word</h2><p class="when">Unwritten</p>
+    <p>I graduate in 2027, and I'm looking for work in machine learning and agentic systems, or the backends and databases underneath.</p>
+    <p>You're holding the pen.</p>
+    <ul class="links">
+      <li><a href="mailto:rounakneogy2001@gmail.com"><b>Email</b>rounakneogy2001@gmail.com</a></li>
+      <li><a href="https://www.linkedin.com/in/rounakneogy/" target="_blank" rel="noopener"><b>LinkedIn</b>in/rounakneogy</a></li>
+      <li><a href="https://github.com/RounakNeogy" target="_blank" rel="noopener"><b>GitHub</b>RounakNeogy</a></li>
+    </ul>
+  </article>
+</main>
+
+<div id="load"><p>Unfolding the lane</p><i><b id="bar"></b></i></div>
+
+<dialog id="ledger" aria-labelledby="lname">
+  <div class="cover">
+    <h2 id="lname"><span lang="bn">কাজের খাতা</span> The work ledger</h2>
+    <div id="tabs" role="group" aria-label="Ledger entries"><button type="button" data-entry="walmart">Walmart</button><button type="button" data-entry="rmgx">RMGX</button><button type="button" data-entry="lexmark">Lexmark</button><button type="button" data-entry="study">Study</button><button type="button" data-entry="tools">Tools</button></div>
+    <div class="pages">
+      <section class="entry" id="e-walmart">
+        <h3>Walmart Global Tech India</h3>
+        <p class="when">Data Scientist Intern, Marketplace Data Science team. May to September 2026</p>
+        <p class="lead">I worked on two kinds of model: the ones that decide what delivery date a shopper is promised, and the one that works out which marketing really caused a sale. Then I built the system that keeps models like these up to date.</p>
+        <dl>
+          <div><dt>Agents that retrain models</dt><dd>Models go stale as the world changes, and retraining them is slow, careful work. I built a multi-agent system on MCP, the Model Context Protocol, that retrains two production pipelines on its own.</dd><dd class="won"><b>90%</b> shorter cycle</dd></div>
+          <div><dt>Predicting delivery time</dt><dd>I replaced the delivery-time model with an XGBoost quantile regressor. It estimates how long a delivery could reasonably take, not just the average, so the date shown has the right amount of slack.</dd><dd class="won"><b>2.38%</b> better on-time delivery<b>7.84%</b> better padding</dd></div>
+          <div><dt>Catching late parcels early</dt><dd>Another model decides when a delivery promise needs extra padding for transit. I moved it from a random forest to XGBoost, so it catches more of the parcels that would have been late.</dd><dd class="won"><b>+2.53%</b> recall<b>+1.22%</b> F1</dd></div>
+          <div><dt>Crediting the right campaign</dt><dd>I retrained the marketing-attribution model so the lift it predicts matches how campaigns actually performed.</dd><dd class="won"><b>100%</b> break-even ROAS</dd></div>
+          <div><dt>Gates before release</dt><dd>A retrained model has to pass automatic policy checks before it moves on. Each decision goes into an audit trail that can't be changed afterwards.</dd><dd class="won"><b>0</b> manual reviews</dd></div>
+          <div><dt>A recipe book for features</dt><dd>Every change to a model's inputs is stored as an event, with its full history. Any past configuration can be rebuilt exactly, and any training run repeated.</dd><dd class="won"><b>Full</b> lineage</dd></div>
+        </dl>
+      </section>
+      <section class="entry" id="e-rmgx" hidden>
+        <h3>RMGX Technologies</h3>
+        <p class="when">Software Engineer II, Gurugram. March 2023 to June 2025</p>
+        <p class="lead">Just over two years of backend work in Java, Spring Boot and MySQL, on systems for shipping, commissions and reports.</p>
+        <dl>
+          <div><dt>The sixty-second query</dt><dd>One MySQL query took a full minute to answer. I reworked slow queries and their indexes, and kept performance steady at scale.</dd><dd class="won"><b>60 s to 1 s</b> latency</dd></div>
+          <div><dt>Live shipment updates</dt><dd>I built the backend that connects to shipping carriers and passes their updates on, so people could see where a shipment was in near real time.</dd><dd class="won"><b>5,000+</b> users</dd></div>
+          <div><dt>Untangling the monolith</dt><dd>The same logic had been copied across several large services. I moved it into shared backend libraries, so a fix in one place reached everywhere.</dd><dd class="won"><b>50%</b> less duplicated code</dd></div>
+          <div><dt>Commissions that add up</dt><dd>I designed pipelines that calculate commissions and reconcile them automatically, keeping the data consistent and removing errors.</dd><dd class="won"><b>Automated</b> end to end</dd></div>
+          <div><dt>Reports that write themselves</dt><dd>I automated the JasperReports workflows, which had taken manual effort from the backend team.</dd><dd class="won"><b>5,000+</b> documents a month<b>25%</b> less manual work</dd></div>
+          <div><dt>Recognition</dt><dd>Awarded the Rising Star, Self-Starter and Learner titles for delivery and technical growth.</dd><dd class="won"><b>3</b> awards</dd></div>
+        </dl>
+      </section>
+      <section class="entry" id="e-lexmark" hidden>
+        <h3>Lexmark</h3>
+        <p class="when">Software Engineering Intern, Kolkata. October 2022 to January 2023</p>
+        <p class="lead">I worked on a facility management portal in Java, Spring Boot and React: one place to look after the company's offices and everything in them.</p>
+        <dl>
+          <div><dt>Goodbye, spreadsheets</dt><dd>Office records lived in Excel files that people updated by hand. I built backend services that replaced those files with structured APIs.</dd><dd class="won"><b>1,000+</b> staff</dd></div>
+          <div><dt>Describing a building</dt><dd>I designed the core data models and APIs for office assets and locations, so every system saw the same, reliable information.</dd><dd class="won"><b>One</b> source of truth</dd></div>
+          <div><dt>Finding things, and getting there</dt><dd>I wrote the search and routing logic: quick lookups, and the best path to walk through a large office layout.</dd><dd class="won"><b>Shortest</b> path</dd></div>
+        </dl>
+      </section>
+      <section class="entry" id="e-study" hidden>
+        <h3>Study and teaching</h3>
+        <p class="when">Kolkata and Kharagpur</p>
+        <dl>
+          <div><dt>M.Tech, Computer Science and Engineering</dt><dd>IIT Kharagpur, 2025 to 2027. Machine learning, natural language processing, algorithms, high-performance architecture, information and system security, data analytics.</dd><dd class="won"><b>9.43</b> CGPA</dd></div>
+          <div><dt>B.Tech, Computer Science and Engineering</dt><dd>Heritage Institute of Technology, Kolkata, 2019 to 2023.</dd><dd class="won"><b>9.13</b> CGPA</dd></div>
+          <div><dt>School</dt><dd>Kendriya Vidyalaya Cossipore. Class XII in 2019, Class X in 2017.</dd><dd class="won"><b>90.4%</b> Class XII<b>10</b> CGPA, Class X</dd></div>
+          <div><dt>Teaching assistant</dt><dd>Programming and Data Structures lab at IIT Kharagpur. I design assignments, tests and slides, and mentor the students through them.</dd><dd class="won"><b>80+</b> students</dd></div>
+          <div><dt>GATE CSE 2025</dt><dd>The national entrance exam for postgraduate engineering, taken while working full-time.</dd><dd class="won"><b>AIR 268</b> of 170,000+</dd></div>
+          <div><dt>Amazon ML Summer School</dt><dd>Selected for the 2026 programme in advanced machine learning.</dd><dd class="won"><b>2026</b></dd></div>
+        </dl>
+      </section>
+      <section class="entry" id="e-tools" hidden>
+        <h3>The tool tin</h3>
+        <p class="when">What I work with</p>
+        <dl class="tin">
+          <div><dt>Machine learning</dt><dd>PyTorch, scikit-learn, XGBoost, Hugging Face Transformers, PySpark, NumPy, Pandas, Captum</dd></div>
+          <div><dt>Agents and retrieval</dt><dd>MCP, FastMCP, LangGraph, RAG, FAISS, Ollama</dd></div>
+          <div><dt>Methods</dt><dd>Boosting and bagging, quantile regression, neural networks, Bayesian modelling, SVMs, clustering, feature engineering, model interpretability</dd></div>
+          <div><dt>Backend</dt><dd>Java, Spring Boot, JUnit, JasperReports, and React for the front</dd></div>
+          <div><dt>Databases and data</dt><dd>MySQL, indexing and query tuning, B+ trees, Google BigQuery, Dataproc, Cloud Storage</dd></div>
+          <div><dt>Systems</dt><dd>C, C++, threads, TCP sockets, shared memory, message queues, X11</dd></div>
+        </dl>
+      </section>
+    </div>
+    <div class="btns"><button type="button" class="btn" data-resume>See the resume</button><button type="button" class="btn plain" data-close>Close the ledger</button></div>
+  </div>
+</dialog>
+
+<dialog id="sheet" aria-labelledby="sname">
+  <h2 id="sname">Which Rounak are you hiring?</h2>
+  <div id="tickets" role="group" aria-label="Resume versions"></div>
+  <div class="btns"><a class="btn" id="pdf" download>Download the PDF</a><button type="button" class="btn plain" data-close>Back to the lane</button></div>
+  <img id="page" alt="" width="1500" height="2122">
+</dialog>
+
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>

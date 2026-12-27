@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The AI slop list by Rounak</title>
+<meta name="description" content="30 ways your website is telling people a robot made it.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#efc263">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.rounakneogy.dev/slop/">
+<meta property="og:title" content="The AI slop list">
+<meta property="og:description" content="30 ways your website is telling people a robot made it.">
+<meta property="og:image" content="https://www.rounakneogy.dev/slop/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="./slop.css">
+</head>
+<body>
+<div class="scene" id="scene" aria-hidden="true">
+  <svg class="ground" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 44L60 30 95 46 150 26 215 42 270 18 330 38 402 22 455 44 520 30 590 52 640 34 712 46 770 24 840 40 905 20 960 42 1030 28 1090 48 1140 30 1200 44V200H0z" fill="#fffaf0"/><path d="M0 66L70 54 120 70 190 48 260 64 330 46 410 62 470 50 540 72 610 56 690 70 760 48 850 66 930 46 1000 64 1080 52 1150 70 1200 60V200H0z" fill="#1d2b55"/></svg>
+  <div class="cast">
+    <img class="bin" src="/slop/bin-back.webp" alt="">
+    <div class="fall"><div class="site">
+      <div class="bar"><i></i><i></i><i></i><span>yoursite.ai</span></div>
+      <svg viewBox="0 0 200 122"><g id="brows" fill="none" stroke="#1d2b55" stroke-width="8" stroke-linecap="round"><path d="M42 24L82 10"/><path d="M118 10L158 24"/></g><g fill="#fffaf0" stroke="#2b1a1a" stroke-width="3"><ellipse cx="66" cy="54" rx="24" ry="22"/><ellipse cx="134" cy="54" rx="24" ry="22"/></g><g id="pupils" fill="#2b1010"><circle cx="66" cy="54" r="10"/><circle cx="134" cy="54" r="10"/></g><ellipse id="mouth" cx="100" cy="100" rx="11" ry="15" fill="#2b1010" stroke="#1d2b55" stroke-width="5"/></svg>
+      <b>Build the future of everything</b><s></s><s></s><u>Get Started</u>
+    </div></div>
+    <img class="bin" src="/slop/bin-front.webp" alt="">
+    <img class="rounak" id="rounak" src="/slop/rounak-unimpressed.webp" alt="">
+    <img class="robot" src="/slop/robot.webp" alt="">
+  </div>
+</div>
+
+<main>
+  <section id="ask">
+    <h1>The AI slop list</h1>
+    <p class="sub">30 ways your website is telling people a robot made it</p>
+    <p id="how">You typed “slop” under my reel, so here it is. Tell me your email and I’ll open the list for you.</p>
+    <form id="form" novalidate>
+      <label for="email">Your email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="problem">
+      <p id="problem" role="alert"></p>
+      <div class="trap" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button type="submit">Get the list</button>
+      <p id="promise" hidden>I’ll keep your email so I can write to you about things like this. I also save which page you came from, your rough location, IP address and device. Want it all deleted? Ask me at <a href="mailto:rounakneogy2001@gmail.com">rounakneogy2001@gmail.com</a>.</p>
+    </form>
+  </section>
+
+  <section id="sent" hidden>
+    <h1 tabindex="-1">Check your inbox</h1>
+    <p>The link is on its way to <b id="to"></b>. It’s from Rounak, and it can take a minute or two.</p>
+    <p>Nothing there? Look in your spam or promotions folder.</p>
+    <button type="button" id="change">Use a different email</button>
+  </section>
+
+  <section id="list" hidden>
+    <h1 tabindex="-1">Here you go, as promised</h1>
+    <p>Open your website next to it and give yourself one point for every sign you find. Be honest, nobody is watching.</p>
+    <a class="download" href="/slop/The-AI-slop-list-by-Rounak.pdf" download="The AI slop list by Rounak.pdf">Download the PDF, 5.9 MB</a>
+    <p id="stuck" hidden>Download not starting? Instagram's own browser can block it. Tap the three dots in the top corner, open this page in your normal browser, and try again there.</p>
+    <div id="pages"></div>
+  </section>
+
+  <noscript><p><a class="download" href="/slop/The-AI-slop-list-by-Rounak.pdf">Open the PDF, 5.9 MB</a></p></noscript>
+  <footer>Made by <a href="/">Rounak Neogy</a></footer>
+</main>
+<script type="module" src="./slop.js"></script>
+</body>
+</html>

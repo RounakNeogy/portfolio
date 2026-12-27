@@ -1,3 +1,73 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "functions": { "api/email.js": { "maxDuration": 30 } },
+  "redirects": [
+    {
+      "source": "/projects/:id*",
+      "destination": "/#small-fires",
+      "permanent": true
+    },
+    {
+      "source": "/experience",
+      "destination": "/#promise-office",
+      "permanent": true
+    },
+    {
+      "source": "/education",
+      "destination": "/#platform-943",
+      "permanent": true
+    },
+    {
+      "source": "/achievements",
+      "destination": "/#longest-sentence",
+      "permanent": true
+    },
+    {
+      "source": "/skills",
+      "destination": "/#small-fires",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/#next-word",
+      "permanent": true
+    },
+    {
+      "source": "/Rounak_Neogy_Resume.pdf",
+      "destination": "/resumes/Rounak_Neogy_Machine_Learning.pdf",
+      "permanent": false
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(art|resumes|stills|slop)/(.*)\\.(webp|png|jpg|pdf)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    }
+  ]
 }
