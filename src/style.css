@@ -59,10 +59,10 @@ header{padding:10px 12px;gap:8px}.ticket{display:none}#stops{flex:1;justify-cont
 @media(max-aspect-ratio:6/5) and (min-width:600px){#shelf{grid-template-columns:repeat(8,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 /* the illustrated ride */
-#pics{display:none}.pictures #pics{display:block;position:absolute;inset:0;background:var(--ink)}.pictures #gl,.pictures #route,.pictures .in3d,.flat .in3d{display:none}
+#pics,#fx2d{display:none}.pictures #pics{display:block;position:absolute;inset:0;background:var(--ink)}.pictures #fx2d{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}.pictures #gl,.flat .in3d{display:none}
 #pics picture{position:absolute;inset:0;visibility:hidden;will-change:transform,opacity}#pics img{width:100%;height:100%;object-fit:cover;object-position:0 60%}
-.pictures #says{transform:none!important;top:auto;left:24px;bottom:calc(86px + 9vh)}
-@media(max-aspect-ratio:6/5){#pics picture{bottom:42%}#pics img{object-position:50% 70%}.pictures #says{left:14px;bottom:auto;top:27vh}}
+.pictures #says{top:0;left:0}
+@media(max-aspect-ratio:6/5){#pics picture{bottom:42%}#pics img{object-position:50% 70%}}
 /* no 3D available: the cards simply become a readable page */
 .flat #stage,.flat #load{display:none}.flat #track{height:auto!important;padding:80px 16px 40px;display:grid;gap:24px;justify-items:center}.flat .demo>:not([data-ledger]),.flat .query,.flat .shift,.flat .fs,.flat #sound,.flat #ride,.flat #quiet,.flat #stops{display:none}.flat #shelf{display:block}.plainbox{border-top:3px dashed var(--line);padding:12px 0}.plainbox h3{font:400 23px/1.1 Shrikhand,serif;color:var(--red)}.plainbox ul{margin:6px 0 4px 20px}.plainbox a{font-weight:700;display:inline-flex;min-height:44px;align-items:center}.flat .card{scroll-margin-top:76px}
 .flat .card{position:static;visibility:visible;opacity:1;transform:none!important;max-height:none;width:min(560px,100%)}

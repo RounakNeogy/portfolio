@@ -49,7 +49,7 @@ function turn(i) {
   if (turned[i]) return
   turned[i] = true; const el = cards[i].querySelector('.fs'); el.classList.add('done'); el.innerHTML = '<p>“Oh. I can wag it.”</p>'
   $$('#stops a')[i].classList.add('turned'); sentence()
-  if (!live) { if (ready) picture(i) } else { W.stops[i].on = true; burst(X(i) + W.stops[i].position.x, W.stops[i].position.y + 1.2, W.stops[i].position.z); if (i === EXAM) W.me.study.children.forEach(m => { m.material.map = m.material.emissiveMap = W.tex['study-proud'] }) }
+  if (!live) { if (ready) { picture(i); burst2d() } } else { W.stops[i].on = true; burst(X(i) + W.stops[i].position.x, W.stops[i].position.y + 1.2, W.stops[i].position.z); if (i === EXAM) W.me.study.children.forEach(m => { m.material.map = m.material.emissiveMap = W.tex['study-proud'] }) }
   const n = turned.filter(Boolean).length; play(n === 7 ? 'finale' : 'comma')
   say(n === 7 ? 'All seven! Now nothing can end him.' : ['A comma! We carry on.', 'Look at that tail.', 'He never saw it coming.', 'Another one bites the dot.', 'Keep going, keep going.', 'One more. I can taste it.'][n - 1])
 }
@@ -82,10 +82,13 @@ function findPath(goal) {
   const path = []; for (let at = goal; at; at = came.get(key(...at))) path.unshift(at); return path
 }
 function guide() {
-  if (!live) return
   const desks = PLAN.flatMap((r, q) => [...r].flatMap((ch, c) => ch === 'D' ? [[q, c]] : [])); let i; do i = Math.floor(Math.random() * desks.length); while (i === lastDesk); lastDesk = i
-  const path = findPath(desks[i]); route = { path, at: 0, shown: 0 }; W.tiles.forEach(t => t.visible = false)
-  const [x, z] = W.model.at(desks[i][1], desks[i][0]); W.flag.position.set(x, .1, z); W.flag.visible = true; say(`${path.length - 1} steps. That is the shortest way.`)
+  const path = findPath(desks[i]); route = { path, at: 0, shown: 0 }
+  if (live) {
+    W.tiles.forEach(t => t.visible = false)
+    const [x, z] = W.model.at(desks[i][1], desks[i][0]); W.flag.position.set(x, .1, z); W.flag.visible = true
+  }
+  say(`${path.length - 1} steps. That is the shortest way.`)
 }
 $('#route').onclick = guide
 
@@ -126,26 +129,107 @@ $('#tickets').onclick = e => { const b = e.target.closest('button'); if (b) { pl
 $$('[data-resume]').forEach(b => b.onclick = () => { $('#ledger').close(); play('paper'); resume('ml'); $('#sheet').showModal(); $('#sheet').scrollTop = 0 })
 $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) d.close() }))
 
-/* ---------- the illustrated ride: the same lane in pictures, for browsers that cannot run 3D ---------- */
+/* ---------- the illustrated ride: animated 2D Canvas + parallax fallback for browsers without WebGL ---------- */
 const params = new URLSearchParams(location.search)
+let ctx2d = null, bits2d = [], bird2d = { x: .14, y: .74, tx: .14, ty: .74, flap: 0 }
+const KITES2D = [{ x: .12, y: .18, c: '#c8322b', s: 1 }, { x: .36, y: .14, c: '#f6b91a', s: .85 }, { x: .56, y: .22, c: '#fff6df', s: .9 }]
+const CLOUDS2D = [{ x: .08, y: .11, s: 1.05, v: .007 }, { x: .42, y: .16, s: .85, v: .005 }, { x: .76, y: .1, s: 1.15, v: .006 }]
+function burst2d() {
+  const cols = ['#c8322b', '#f6b91a', '#fff6df', '#2f8f96', '#5b3d86'], ox = vw * (vw / vh <= 1.2 ? .5 : .32), oy = vh * .45
+  for (let i = 0; i < 65; i++) {
+    const a = Math.random() * Math.PI * 2, sp = 140 + Math.random() * 340
+    bits2d.push({ x: ox, y: oy, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 240, r: Math.random() * 6, vr: (Math.random() - .5) * 10, w: 7 + Math.random() * 6, h: 4 + Math.random() * 4, c: cols[i % cols.length], life: 2.4 + Math.random() * .8 })
+  }
+}
+function size2d() {
+  const cv = $('#fx2d'); if (!cv || !root.classList.contains('pictures')) return
+  const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.max(1, Math.round(vw * dpr)); cv.height = Math.max(1, Math.round(vh * dpr))
+  ctx2d = cv.getContext('2d'); if (ctx2d) ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0)
+}
+function draw2d(t, dt, near) {
+  if (!ctx2d) return
+  const g = ctx2d, tall = vw / vh <= 1.2, areaW = tall ? vw : vw - Math.min(452, vw * .36) - 48, areaH = tall ? vh * .55 : vh
+  g.clearRect(0, 0, vw, vh)
+  /* drifting paper clouds */
+  g.save(); g.globalAlpha = .42; g.fillStyle = '#fffaf0'
+  for (const c of CLOUDS2D) {
+    if (!calm) c.x = (c.x + c.v * dt) % 1.2
+    const cx = (c.x - .1) * vw - u * 36 * c.s, cy = c.y * areaH + Math.sin(t * .4 + c.s) * 4, r = 18 * c.s
+    g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.arc(cx + r * .9, cy - r * .25, r * 1.15, 0, Math.PI * 2); g.arc(cx + r * 1.9, cy, r * .9, 0, Math.PI * 2); g.fill()
+  }
+  g.restore()
+  /* swaying Kolkata kites */
+  for (let i = 0; i < KITES2D.length; i++) {
+    const k = KITES2D[i], kx = ((k.x * areaW - u * 55 + areaW * 2) % Math.max(260, areaW)) + Math.sin(t * .7 + i * 2) * 14, ky = k.y * areaH + Math.sin(t * 1.1 + i) * 9
+    g.save(); g.translate(kx, ky); g.rotate(Math.sin(t * .9 + i) * .22); const sz = 11 * k.s
+    g.strokeStyle = 'rgba(29,43,85,.28)'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(0, sz); g.quadraticCurveTo(Math.sin(t * 2 + i) * 10, sz + 22, -6, sz + 42); g.stroke()
+    g.fillStyle = k.c; g.beginPath(); g.moveTo(0, -sz); g.lineTo(sz * .85, 0); g.lineTo(0, sz); g.lineTo(-sz * .85, 0); g.closePath(); g.fill()
+    g.restore()
+  }
+  /* Map Room 2D shortest-path board when active */
+  if (route && near === MAP) {
+    route.at = Math.min(route.path.length - 1, route.at + dt * (calm ? 99 : 9))
+    const n = Math.floor(route.at); while (route.shown <= n) { play(route.shown === route.path.length - 1 ? 'found' : 'step', route.shown); route.shown++ }
+    const cell = Math.min(24, (areaW - 64) / 14, (areaH - 150) / 10), bw = cell * 13 + 20, bh = cell * 9 + 20
+    const bx = Math.max(16, (areaW - bw) / 2), by = Math.max(76, (areaH - bh) / 2)
+    g.save(); g.fillStyle = '#fff6df'; g.shadowColor = 'rgba(29,43,85,.3)'; g.shadowBlur = 0; g.shadowOffsetX = 6; g.shadowOffsetY = 6
+    g.fillRect(bx, by, bw, bh); g.shadowOffsetX = g.shadowOffsetY = 0; g.strokeStyle = '#1d2b55'; g.lineWidth = 3; g.strokeRect(bx, by, bw, bh)
+    const ox = bx + 10, oy = by + 10
+    PLAN.forEach((row, q) => [...row].forEach((ch, c) => {
+      if (ch === '#') { g.fillStyle = q === 0 || q === 8 || c === 0 || c === 12 ? '#2f8f96' : '#d9c69b'; g.fillRect(ox + c * cell + 1, oy + q * cell + 1, cell - 2, cell - 2) }
+      else if (ch === 'D') { g.fillStyle = '#8a5b41'; g.fillRect(ox + c * cell + 3, oy + q * cell + 4, cell - 6, cell - 8) }
+    }))
+    for (let k = 0; k < route.shown; k++) { const [q, c] = route.path[k]; g.fillStyle = '#f6b91a'; g.fillRect(ox + c * cell + 3, oy + q * cell + 3, cell - 6, cell - 6) }
+    const [gq, gc] = route.path[route.path.length - 1]; g.fillStyle = '#c8322b'; g.beginPath(); g.arc(ox + (gc + .5) * cell, oy + (gq + .5) * cell, cell * .28, 0, Math.PI * 2); g.fill()
+    const [q0, c0] = route.path[n], [q1, c1] = route.path[Math.min(n + 1, route.path.length - 1)], frac = route.at - n
+    const wx = ox + (mix(c0, c1, frac) + .5) * cell, wy = oy + (mix(q0, q1, frac) + .5) * cell - Math.abs(Math.sin(route.at * Math.PI)) * 4
+    g.fillStyle = '#1d2b55'; g.beginPath(); g.arc(wx, wy, cell * .32, 0, Math.PI * 2); g.fill(); g.restore()
+  }
+  /* Suri the bird in 2D */
+  bird2d.tx = tall ? .16 : (.1 + (near % 3) * .06); bird2d.ty = tall ? .36 : .72
+  bird2d.x = calm ? bird2d.tx : damp(bird2d.x, bird2d.tx, 4, dt); bird2d.y = calm ? bird2d.ty : damp(bird2d.y, bird2d.ty, 4, dt)
+  const moving = Math.abs(bird2d.x - bird2d.tx) + Math.abs(bird2d.y - bird2d.ty) > .01
+  const bx = Math.max(36, Math.min(areaW - 36, bird2d.x * areaW + aim.x * 10)), by = bird2d.y * vh + (calm ? 0 : Math.sin(t * 2.6) * 5)
+  const flap = calm ? 0 : (moving ? Math.sin(t * 32) * 14 : Math.max(0, Math.sin(t * 1.1) - .9) * 55 * Math.sin(t * 28))
+  g.save(); g.translate(bx, by)
+  g.fillStyle = '#c8322b'; g.beginPath(); g.ellipse(0, 0, 17, 12, -.1, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#98262a'; g.beginPath(); g.moveTo(-14, 2); g.lineTo(-27, -5); g.lineTo(-24, 7); g.closePath(); g.fill()
+  g.fillStyle = '#fff6df'; g.beginPath(); g.ellipse(3, 3, 10, 7, 0, 0, Math.PI * 2); g.fill()
+  g.fillStyle = '#c8322b'; g.beginPath(); g.moveTo(-4, -3); g.quadraticCurveTo(2, -16 - flap, 12, -3); g.closePath(); g.fill()
+  g.fillStyle = '#f6b91a'; g.beginPath(); g.moveTo(15, -3); g.lineTo(24, 0); g.lineTo(15, 3); g.closePath(); g.fill()
+  g.fillStyle = '#1d2b55'; g.beginPath(); g.arc(10, -4, 2.3, 0, Math.PI * 2); g.fill()
+  g.restore()
+  const sw = $('#says').offsetWidth || 190
+  $('#says').style.transform = `translate(${clamp(bx - 16, 12, Math.max(12, areaW - sw - 12))}px,${clamp(by - 26, 76, vh - 40)}px) translateY(-100%)`
+  /* paper confetti burst */
+  for (let i = bits2d.length - 1; i >= 0; i--) {
+    const b = bits2d[i]; b.life -= dt; if (b.life <= 0) { bits2d.splice(i, 1); continue }
+    b.vy += 520 * dt; b.vx *= 1 - dt * .6; b.x += b.vx * dt; b.y += b.vy * dt; b.r += b.vr * dt
+    g.save(); g.globalAlpha = clamp(b.life); g.translate(b.x, b.y); g.rotate(b.r); g.fillStyle = b.c; g.fillRect(-b.w / 2, -b.h / 2, b.w, b.h); g.restore()
+  }
+}
 function picture(i) { // fetches a stop's picture the first time it is needed, and the comma version once he has a tail
   const f = $$('#pics picture')[i]; if (!f) return
   const name = `/stills/${i}${turned[i] ? 'c' : ''}`; if (f.dataset.name === name) return
   f.dataset.name = name; f.innerHTML = `<source media="(max-aspect-ratio:6/5)" srcset="${name}-m.webp"><img src="${name}-w.webp" alt="" decoding="async">`
 }
 async function pictures() {
-  live = false; root.classList.add('pictures'); measure()
+  live = false; root.classList.add('pictures'); measure(); size2d()
+  $('#stage').addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && vw && vh) mouse.set(e.clientX / vw * 2 - 1, 1 - e.clientY / vh * 2) })
   $('#stage').style.background = ''; $('#pics').innerHTML = STOPS.map(() => '<picture></picture>').join('')
   if (!BOXES[0].canvas) { await document.fonts.load('60px Shrikhand', 'Aa'); await document.fonts.load('700 60px "Baloo Da 2"', 'Aa'); await Promise.all(BOXES.map(b => paintLabel(b).then(c => { b.canvas = c }))) }
   shelf(); if (!ready) { ready = true; arrival() } here = -1; last = performance.now(); requestAnimationFrame(turnPages); root.classList.add('ready')
 }
 function turnPages(now) {
   requestAnimationFrame(turnPages); if (document.hidden) return
-  if (resized()) fit()
-  pos = clamp(scrollY / seg, 0, N - 1); const dt = Math.min(.1, (now - last) / 1000 || .016), was = u, near = Math.round(pos); last = now
-  u = calm ? near : damp(u, pos, 9, dt); if (near !== here) { arrive(near); [near, near + 1, near - 1].forEach(i => picture(i)) }
-  $$('#pics picture').forEach((p, i) => { const d = u - i, on = clamp(1.7 - Math.abs(d) * 2.4); p.style.opacity = on; p.style.visibility = on ? 'visible' : 'hidden'; p.style.transform = calm ? '' : `translateX(${-d * 16}%) scale(1.04)` })
+  if (resized()) { fit(); size2d() }
+  pos = clamp(scrollY / seg, 0, N - 1); const dt = Math.min(.1, (now - last) / 1000 || .016), t = now / 1000, was = u, near = Math.round(pos); last = now
+  u = calm ? near : damp(u, pos, 9, dt); aim.lerp(mouse, 1 - Math.exp(-3 * dt))
+  if (near !== here) { arrive(near); [near, near + 1, near - 1].forEach(i => picture(i)) }
+  const driftX = calm ? 0 : Math.sin(t * .45) * 6 - aim.x * 12, driftY = calm ? 0 : Math.cos(t * .35) * 4 - aim.y * 8
+  $$('#pics picture').forEach((p, i) => { const d = u - i, on = clamp(1.7 - Math.abs(d) * 2.4); p.style.opacity = on; p.style.visibility = on ? 'visible' : 'hidden'; p.style.transform = calm ? '' : `translate3d(${-d * 16 + driftX * .05}%,${driftY * .05}%,0) scale(1.06)` })
   cards.forEach((c, i) => { const on = i === near && Math.abs(pos - i) < .3; c.classList.toggle('on', on); c.inert = !on })
+  draw2d(t, dt, near)
   if (snd) snd.scene({ stop: near, u, speed: (u - was) * 26 / dt, fire: open >= 0, robots: awake, fast: spin > 5, below: false })
 }
 
@@ -168,6 +252,7 @@ function measure() {
   vw = root.clientWidth; vh = $('#stage').offsetHeight || innerHeight; seg = vh * 1.35
   $('#track').style.height = seg * (N - 1) + vh + 'px'
   if (gl) { gl.setPixelRatio(Math.min(devicePixelRatio, vw < 700 ? 1.6 : 2) * sharp); gl.setSize(vw, vh, false) }
+  size2d()
 }
 // slower devices get a softer picture instead of a slower ride
 let sharp = 1, slow = 0, frames = 0
@@ -257,7 +342,8 @@ function shelf() {
 }
 function arrival() { const i = STOPS.findIndex(s => '#' + s.id === location.hash); if (i > 0) { u = pos = i; scrollTo(0, i * seg) } else u = pos = clamp(scrollY / seg, 0, N - 1) }
 async function start() {
-  gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap
+  try { gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: true, alpha: true, powerPreference: 'high-performance' }); gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap }
+  catch { gl = new THREE.WebGLRenderer({ canvas: $('#gl'), antialias: false, alpha: true, powerPreference: 'default' }) }
   scene = new THREE.Scene(); scene.fog = new THREE.Fog('#fff', 30, 110); cam = new THREE.PerspectiveCamera(32, 1, 1, 220)
   sun = new THREE.DirectionalLight('#fff', 2); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 15, bottom: -13, near: 1, far: 60 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .035; sun.shadow.radius = 3; hemi = new THREE.HemisphereLight('#fff', '#a5876f', 1.6); lamp = new THREE.PointLight('#ffc46b', 0, 17, 1.6); flameLight = new THREE.PointLight('#ff9b3d', 0, 16, 1.5); scene.add(sun, sun.target, hemi, lamp, flameLight)
   // graphics can be taken away mid-ride (a driver crash, a laptop waking up): wait for them, or carry on in pictures
